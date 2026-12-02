@@ -101,8 +101,8 @@ void Player::InitAnimation(void)
 		(Application::PATH_MODEL + "Player/Idle.mv1").c_str());
 
 	animationController_->Add(
-		static_cast<int>(ANIM_TYPE::DASH), 30.0f,
-		(Application::PATH_MODEL + "Player/PlayerRunning.mv1").c_str());
+		static_cast<int>(ANIM_TYPE::WALK), 30.0f,
+		(Application::PATH_MODEL + "Player/Walk.mv1").c_str());
 
 	// 初期アニメーション再生
 	animationController_->Play(static_cast<int>(ANIM_TYPE::IDLE));
