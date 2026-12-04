@@ -49,14 +49,14 @@ void ActorBase::InitLoad(void)
 
 void ActorBase::InitTransform(void)
 {
-	MV1SetScale(modelId_, scales_);
-	MATRIX mat = MatrixUtility::Multiplication(localAngles_, angles_);
-	MV1SetRotationMatrix(modelId_, mat);
-	MV1SetPosition(modelId_, pos_);
 }
 
 void ActorBase::InitTransformPost(void)
 {
+	MV1SetScale(modelId_, scales_);
+	MATRIX mat = MatrixUtility::Multiplication(localAngles_, angles_);
+	MV1SetRotationMatrix(modelId_, mat);
+	MV1SetPosition(modelId_, pos_);
 }
 
 void ActorBase::InitAnimation(void)

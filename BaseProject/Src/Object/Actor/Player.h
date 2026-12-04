@@ -14,7 +14,11 @@ public:
 	{
 		IDLE,
 		WALK,
-		DASH,
+		GUARDSTART,
+		GUARD,
+		SLASH,
+		SLASHEND,
+		POWERSLASH,
 		MAX,
 	};
 
@@ -76,8 +80,19 @@ private:
 	// ƒWƒƒƒ“ƒv—Í
 	float jumpPow_;
 
+	bool parryend_=false;
+
+	bool isattack_ = false;
+
+	bool ispowerattack_ = false;
+
+	bool isguard_ = false;
+
+
 	// ˆÚ“®ˆ—
 	void ProcessMove(void);
 	void ProcessJump(void);
+	void ProcessGuard(void);
+	void ProcessAttack(void);
 
 };

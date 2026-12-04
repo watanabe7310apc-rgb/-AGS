@@ -32,10 +32,15 @@ void Player::Init(void)
 
 void Player::Update(void)
 {
+	if (!isguard_ && !isattack_&&!ispowerattack_)
+	{
+		// 移動処理
+		ProcessMove();
+		ProcessJump();
+	}
+	ProcessGuard();
 
-	// 移動処理
-	ProcessMove();
-	ProcessJump();
+	ProcessAttack();
 
 	localAngles_ = { 0.0f, AsoUtility::Deg2RadF(180.0f), 0.0f };
 
@@ -98,11 +103,29 @@ void Player::InitAnimation(void)
 	// 別のFBXファイルからアニメーションファイルを読み込み
 	animationController_->Add(
 		static_cast<int>(ANIM_TYPE::IDLE), 30.0f,
-		(Application::PATH_MODEL + "Player/Idle.mv1").c_str());
+		(Application::PATH_MODEL + "Player/PlayerIdle.mv1").c_str());
 
 	animationController_->Add(
 		static_cast<int>(ANIM_TYPE::WALK), 30.0f,
-		(Application::PATH_MODEL + "Player/Walk.mv1").c_str());
+		(Application::PATH_MODEL + "Player/PlayerRunning.mv1").c_str());
+
+	animationController_->Add(
+		static_cast<int>(ANIM_TYPE::GUARDSTART), 30.0f,
+		(Application::PATH_MODEL + "Player/BlockStart.mv1").c_str());
+
+	animationController_->Add(
+		static_cast<int>(ANIM_TYPE::GUARD), 30.0f,
+		(Application::PATH_MODEL + "Player/BlockIdle.mv1").c_str());
+
+	animationController_->Add(
+		static_cast<int>(ANIM_TYPE::SLASH), 50.0f,
+		(Application::PATH_MODEL + "Player/Slash.mv1").c_str());
+	animationController_->Add(
+		static_cast<int>(ANIM_TYPE::SLASHEND), 50.0f,
+		(Application::PATH_MODEL + "Player/SlashEnd.mv1").c_str());
+	animationController_->Add(
+		static_cast<int>(ANIM_TYPE::POWERSLASH), 30.0f,
+		(Application::PATH_MODEL + "Player/PowerSlash.mv1").c_str());
 
 	// 初期アニメーション再生
 	animationController_->Play(static_cast<int>(ANIM_TYPE::IDLE));
@@ -208,4 +231,51 @@ void Player::ProcessJump(void)
 	//モデルに座標を設定する
 	MV1SetPosition(modelId_, pos_);
 
+}
+
+void Player::ProcessGuard(void)
+{
+	InputManager& ins = InputManager::GetInstance();
+
+	if (ins.IsNew(KEY_INPUT_G)||ins.IsPadBtnNew(InputManager::JOYPAD_NO::PAD1,InputManager::JOYPAD_BTN::TOP))
+	{
+		isguard_ = true;
+	}
+	if (ins.IsTrgUp(KEY_INPUT_G) || ins.IsPadBtnTrgUp(InputManager::JOYPAD_NO::PAD1, InputManager::JOYPAD_BTN::TOP))
+	{
+		isguard_ = false;
+	}
+	if (isguard_)
+	{
+		animationController_->Play(static_cast<int>(ANIM_TYPE::GUARD));
+	}
+}
+
+void Player::ProcessAttack(void)
+{
+	InputManager& ins = InputManager::GetInstance();
+
+
+	if (!isattack_ && !ispowerattack_ && ins.IsTrgDown(KEY_INPUT_F) || ins.IsPadBtnTrgDown(InputManager::JOYPAD_NO::PAD1, InputManager::JOYPAD_BTN::LEFT))
+	{
+		isattack_ = true;
+	}
+	else if (!isattack_ && !ispowerattack_ && ins.IsTrgDown(KEY_INPUT_H) || ins.IsPadBtnTrgDown(InputManager::JOYPAD_NO::PAD1, InputManager::JOYPAD_BTN::RIGHT))
+	{
+		ispowerattack_ = true;
+	}
+	if (isattack_)
+	{
+		animationController_->Play(static_cast<int>(ANIM_TYPE::SLASH), false);
+	}
+	else if (ispowerattack_)
+	{
+		animationController_->Play(static_cast<int>(ANIM_TYPE::POWERSLASH), false);
+
+	}
+	if (animationController_->IsEnd())
+	{
+		isattack_ = false;
+		ispowerattack_ = false;
+	}
 }

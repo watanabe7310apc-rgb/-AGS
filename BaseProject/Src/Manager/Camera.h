@@ -46,7 +46,7 @@ public:
 	static constexpr float SPEED_MOVE = 10.0f;
 
 	// カメラスピード(度)
-	static constexpr float SPEED_ANGLE_DEG = 1.0f;
+	static constexpr float SPEED_ANGLE_DEG = 3.0f;
 
 	// カメラスピード(ラジアン)左右
 	static constexpr float SPEED_ANGLE_RAD =
